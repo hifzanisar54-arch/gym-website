@@ -1,0 +1,128 @@
+/* Colours and fonts are set once here, then reused below */
+:root {
+  --ink: #12202b;
+  --paper: #f3f5f6;
+  --blue: #2a56f0;
+  --line: #cfd6db;
+  --head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Header */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 1rem 5vw;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+nav a { margin-left: 1.5rem; text-decoration: none; font-weight: 600; }
+nav a:hover { color: var(--blue); }
+
+/* Hero: the big headline is the one bold thing on the page */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  padding: 5rem 5vw;
+  background: var(--blue);
+  color: #fff;
+}
+.hero h1 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.9;
+}
+.hero-side p { max-width: 32ch; margin-bottom: 1.5rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font: 600 1rem var(--body);
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hero .btn { background: #fff; color: var(--ink); }
+.btn:hover { opacity: 0.85; }
+
+/* Sections */
+section { padding: 4rem 5vw; }
+h2 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 2.6rem;
+  margin-bottom: 1.5rem;
+}
+h3 { font-family: var(--head); font-weight: 600; font-size: 1.6rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.grid article {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.grid article.best { border: 2px solid var(--blue); }
+.price {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 2.2rem;
+  color: var(--blue);
+}
+
+/* Timings table */
+table { width: 100%; max-width: 720px; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+
+/* Contact */
+.contact-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+form { display: grid; gap: 0.4rem; max-width: 480px; }
+label { font-weight: 600; margin-top: 0.8rem; }
+input, textarea {
+  padding: 0.7rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+form .btn { margin-top: 1rem; justify-self: start; }
+address { font-style: normal; }
+
+footer { padding: 2rem 5vw; border-top: 1px solid var(--line); font-size: 0.9rem; }
+
+/* Phones */
+@media (max-width: 700px) {
+  .hero, .contact-wrap { grid-template-columns: 1fr; }
+  .hero { padding: 3rem 5vw; gap: 2rem; }
+  nav a { margin: 0 1rem 0 0; }
+}
